@@ -1,5 +1,4 @@
 #!/bin/bash
-
 # =============================================================================
 #  mysql-backup.sh
 #  Respaldo automatizado GFS (Grandfather-Father-Son) de bases de datos
@@ -30,7 +29,6 @@ DATABASES=(
     "db_cms"
     "db_tickets"
 )
-
 # ── Variables internas ────────────────────────────────────────────────────────
 
 TIMESTAMP=$(date +'%Y-%m-%d_%H-%M')
@@ -67,10 +65,10 @@ dump_databases() {
         log "INFO" "  Respaldando: $DB"
 
         mysqldump --defaults-extra-file="$MYSQL_DEFAULTS_FILE" \
-                  --single-transaction \
-                  --routines \
-                  --triggers \
-                  "$DB" > "$dest_dir/$DB.sql" 2>>"$LOG_FILE"
+          --single-transaction \
+          --routines \
+          --triggers \
+          "$DB" > "$dest_dir/$DB.sql" 2>>"$LOG_FILE"
 
         if [[ $? -eq 0 ]]; then
             gzip "$dest_dir/$DB.sql"
@@ -96,14 +94,21 @@ copy_as() {
     local dst_dir="$2"
     local label="$3"
 
-    if [[ $ERRORS -gt 0 ]]; then
-        log "WARN" "Se omite copia $label — el respaldo diario tuvo errores"
+    local total=$(find "$src_dir" -name "*.sql.gz" | wc -l)
+
+    if [[ $total -eq 0 ]]; then
+        log "WARN" "Se omite $label — no hay archivos en el diario"
         return
     fi
 
     mkdir -p "$dst_dir"
     cp -r "$src_dir"/. "$dst_dir/"
-    log "OK " "Copiado como $label → $dst_dir"
+
+    if [[ $ERRORS -gt 0 ]]; then
+        log "WARN" "Copia $label completada parcialmente — $ERRORS bases fallaron"
+    else
+        log "OK " "Copiado como $label → $dst_dir"
+    fi
 }
 
 purge_old() {
