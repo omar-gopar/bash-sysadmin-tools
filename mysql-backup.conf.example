@@ -1,0 +1,16 @@
+# Copia este archivo a /etc/mysql-backup.conf (o pasa su ruta como primer
+# argumento) y ajústalo. No lo subas al repositorio.
+
+#MYSQL_DEFAULTS_FILE="/etc/mysql/backup.cnf"
+#MOUNT_POINT="/mnt/backup_server"         # vacío = no verificar montaje
+#BACKUP_ROOT="/mnt/backup_server/databases"
+#LOCK_FILE="/run/lock/mysql-backup.lock"
+
+#RETENTION_DAILY=7
+#RETENTION_WEEKLY=5
+#RETENTION_MONTHLY=12
+
+# Lista explícita de bases. Si se deja vacía, se respaldan todas las que
+# devuelva SHOW DATABASES excepto las de EXCLUDE_DATABASES.
+#DATABASES=("db_app1" "db_app2")
+#EXCLUDE_DATABASES=("information_schema" "performance_schema" "sys" "mysql")

@@ -1,0 +1,3 @@
+# Configuración local con datos reales
+mysql-backup.conf
+*.local.sh
